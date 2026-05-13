@@ -32,6 +32,11 @@ public class Categoria {
     @Column(length = 500)
     private String descripcion;
 
+    // NUEVO CAMPO PARA LA IMAGEN
+    @Size(max = 255, message = "La URL de la imagen no debe superar los 255 caracteres")
+    @Column(length = 255)
+    private String imagenUrl;
+
     // Relación: Una Categoría tiene muchos Cursos
     @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
     private List<Curso> cursos;
