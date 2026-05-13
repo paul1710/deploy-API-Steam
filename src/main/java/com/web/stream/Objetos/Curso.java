@@ -8,9 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -34,26 +32,20 @@ public class Curso {
     @Column(nullable = false, length = 20, unique = true)
     private String codigo;
 
-    @NotNull(message = "La duración en horas es obligatoria")
-    @Min(value = 1, message = "La duración mínima es de 1 hora")
-    @Column(nullable = false)
-    private Integer duracionHoras;
+    @NotBlank(message = "La descripción general es obligatoria")
+    @Size(max = 2000, message = "La descripción no debe superar los 2000 caracteres")
+    @Column(nullable = false, length = 2000)
+    private String descripcion;
 
-    @NotNull(message = "Los créditos son obligatorios")
-    @Min(value = 0, message = "Los créditos no pueden ser negativos")
-    @Column(nullable = false)
-    private Integer creditos;
+    @Size(max = 2000, message = "La información de actividades no debe superar los 2000 caracteres")
+    @Column(length = 2000)
+    private String informacionActividades;
 
-    @NotBlank(message = "El nivel es obligatorio")
-    @Size(max = 50, message = "El nivel no debe superar los 50 caracteres")
-    @Column(nullable = false, length = 50)
-    private String nivel;
+    @Size(max = 100, message = "La modalidad no debe superar los 100 caracteres")
+    @Column(length = 100)
+    private String modalidad; 
 
-    @Size(max = 1000, message = "Los requisitos no deben superar los 1000 caracteres")
-    @Column(length = 1000)
-    private String requisitos;
-
-    // Relación: Muchos Cursos pertenecen a una Categoría
+    // Mantenemos la relación para agruparlo
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
