@@ -4,9 +4,12 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.web.stream.Objetos.Usuario;
 import com.web.stream.Repositorios.UsuarioRepositorio;
+
+@Service
 
 public class UsuarioServicio {
     @Autowired
