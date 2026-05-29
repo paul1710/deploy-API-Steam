@@ -38,15 +38,7 @@ public class EnlaceControlador {
         return ResponseEntity.ok(nuevoEnlace);
     }
 
-    // Listar enlaces por pie de página
-    @GetMapping("/piepagina/{piePaginaId}")
-    public ResponseEntity<List<Enlace>> obtenerEnlaces(
-            @PathVariable Long piePaginaId) {
-
-        return ResponseEntity.ok(
-                enlaceServicio.obtenerEnlaces(piePaginaId)
-        );
-    }
+    
 
     // Buscar enlace por ID
     @GetMapping("/{id}")

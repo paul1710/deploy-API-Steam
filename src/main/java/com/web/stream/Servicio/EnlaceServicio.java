@@ -23,11 +23,7 @@ public class EnlaceServicio {
         return enlaceRepositorio.save(enlace);
     }
 
-    // Obtener enlaces ordenados
-    public List<Enlace> obtenerEnlaces(Long piePaginaId) {
-        return enlaceRepositorio
-                .findByPiePaginaIdOrderByOrdenAsc(piePaginaId);
-    }
+   
 
     // Buscar enlace por ID
     public Enlace obtenerEnlacePorId(Long id) {

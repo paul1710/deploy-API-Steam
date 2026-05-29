@@ -10,5 +10,4 @@ import com.web.stream.Objetos.Enlace;
 @Repository
 public interface EnlaceRepositorio extends JpaRepository<Enlace, Long> {
 
-    List<Enlace> findByActivoTrueOrderByOrdenAsc();
 }
