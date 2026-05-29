@@ -1,6 +1,8 @@
 package com.web.stream.Objetos;
 
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,4 +29,8 @@ public class Modulo{
     @Column(nullable = false)
     private Integer orden;
 
+    //Relacion modulo con curso
+    @ManyToOne
+    @JoinColumn(name = "id_curso", nullable = false)
+    private Curso curso;
 }
