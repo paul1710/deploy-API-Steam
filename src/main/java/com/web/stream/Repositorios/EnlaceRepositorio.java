@@ -10,8 +10,5 @@ import com.web.stream.Objetos.Enlace;
 @Repository
 public interface EnlaceRepositorio extends JpaRepository<Enlace, Long> {
 
-    // Buscar enlaces de un pie de página ordenados
-    List<Enlace> findByPiePaginaIdOrderByOrdenAsc(Long piePaginaId);
-
-    // Buscar enlaces activos ordenados
-    List<Enlace> findByActivoTrueOrderByOrdenAsc();}
+    List<Enlace> findByActivoTrueOrderByOrdenAsc();
+}
