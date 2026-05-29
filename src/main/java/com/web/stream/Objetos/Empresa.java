@@ -1,10 +1,15 @@
 package com.web.stream.Objetos;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -57,4 +62,10 @@ public class Empresa {
     )
     @Column(nullable = false, length = 100, unique = true)
     private String email;
+
+      // RELACION CON PIE DE PAGINA
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "pie_pagina_id")
+    @JsonManagedReference
+    private PieDePagina pieDePagina;
 }
