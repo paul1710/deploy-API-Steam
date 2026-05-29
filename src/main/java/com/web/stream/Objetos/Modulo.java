@@ -33,4 +33,8 @@ public class Modulo{
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
     private Curso curso;
+
+    // Relacion modulo con actividades
+    @jakarta.persistence.OneToMany(mappedBy = "modulo", cascade = jakarta.persistence.CascadeType.ALL)
+    private java.util.List<Actividades> actividades;
 }
