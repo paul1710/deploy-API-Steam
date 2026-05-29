@@ -43,7 +43,7 @@ public class Curso {
 
     @Size(max = 100, message = "La modalidad no debe superar los 100 caracteres")
     @Column(length = 100)
-    private String modalidad; 
+    private String modalidad;
 
     // Mantenemos la relación para agruparlo
     @ManyToOne(fetch = FetchType.LAZY)
