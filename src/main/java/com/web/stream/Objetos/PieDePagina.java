@@ -1,20 +1,25 @@
 package com.web.stream.Objetos;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.List;
 
 @Entity
 @Setter
 @Getter
 public class PieDePagina {
-    
 
-       @Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -50,5 +55,12 @@ public class PieDePagina {
     @Column(nullable = false)
     private Boolean activo;
 
-    
+    // Relación con Empresa
+    @OneToOne(mappedBy = "pieDePagina")
+    @JsonBackReference
+    private Empresa empresa;
+
+    // Relación con Enlaces
+    @OneToMany(mappedBy = "piePagina", cascade = CascadeType.ALL)
+    private List<Enlace> enlaces;
 }
