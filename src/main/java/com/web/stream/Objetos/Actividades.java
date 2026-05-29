@@ -5,6 +5,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,7 +25,13 @@ public class Actividades {
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    // Calificación de la actividad (0 - 100)
-    private Double calificacion;
+    // URL 
+    @Column(name = "material_url")
+    private String materialUrl;
+
+    // Relacion actividades con modulo
+    @ManyToOne
+    @JoinColumn(name = "id_modulo", nullable = false)
+    private Modulo modulo;
     
 }

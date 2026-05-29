@@ -39,7 +39,8 @@ public class ActividadesServicio {
 
             actividad.setNombre(actividadActualizada.getNombre());
             actividad.setDescripcion(actividadActualizada.getDescripcion());
-            actividad.setCalificacion(actividadActualizada.getCalificacion());           
+            actividad.setMaterialUrl(actividadActualizada.getMaterialUrl()); 
+            actividad.setModulo(actividadActualizada.getModulo());         
             return actividadesRepositorio.save(actividad);
         } else {
             return null;
