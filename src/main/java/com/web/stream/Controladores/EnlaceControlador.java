@@ -30,7 +30,7 @@ public class EnlaceControlador {
     // Crear un nuevo enlace
     @PostMapping
     public ResponseEntity<Enlace> crearEnlace(
-            @Valid @RequestBody Enlace enlace) {
+            @Valid @org.springframework.web.bind.annotation.RequestBody Enlace enlace) {
 
         Enlace nuevoEnlace = enlaceServicio.crearEnlace(enlace);
 
@@ -55,10 +55,7 @@ public class EnlaceControlador {
     @PutMapping("/{id}")
     public ResponseEntity<Enlace> actualizarEnlace(
             @PathVariable Long id,
-            @Valid @RequestBody Enlace enlaceActualizado) {
-
-        // EL CHISMOSO:
-        System.out.println("JSON Recibido: " + enlaceActualizado.getNombre());
+            @Valid @org.springframework.web.bind.annotation.RequestBody Enlace enlaceActualizado) {
 
         Enlace enlace = enlaceServicio.actualizarEnlace(
                 id,
