@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.web.stream.Objetos.Enlace;
 import com.web.stream.Servicio.EnlaceServicio;
 
-import org.springframework.web.bind.annotation.RequestBody;
 import jakarta.validation.Valid;
 
 @RestController
@@ -56,6 +56,9 @@ public class EnlaceControlador {
     public ResponseEntity<Enlace> actualizarEnlace(
             @PathVariable Long id,
             @Valid @RequestBody Enlace enlaceActualizado) {
+
+        // EL CHISMOSO:
+        System.out.println("JSON Recibido: " + enlaceActualizado.getNombre());
 
         Enlace enlace = enlaceServicio.actualizarEnlace(
                 id,
