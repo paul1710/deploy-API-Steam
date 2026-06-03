@@ -47,5 +47,6 @@ public class Curso {
 
     // Relacion cursos con modulo
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private List<Modulo> modulos;
 }

@@ -13,7 +13,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class Modulo{
+public class Modulo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,7 +29,7 @@ public class Modulo{
     @Column(nullable = false)
     private Integer orden;
 
-    //Relacion modulo con curso
+    // Relacion modulo con curso
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
     @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
@@ -37,5 +37,6 @@ public class Modulo{
 
     // Relacion modulo con actividades
     @jakarta.persistence.OneToMany(mappedBy = "modulo", cascade = jakarta.persistence.CascadeType.ALL)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private java.util.List<Actividades> actividades;
 }

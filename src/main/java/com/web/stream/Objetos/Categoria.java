@@ -39,5 +39,6 @@ public class Categoria {
 
     // Relación: Una Categoría tiene muchos Cursos
     @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private List<Curso> cursos;
 }
