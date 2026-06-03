@@ -32,6 +32,7 @@ public class Modulo{
     //Relacion modulo con curso
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private Curso curso;
 
     // Relacion modulo con actividades
