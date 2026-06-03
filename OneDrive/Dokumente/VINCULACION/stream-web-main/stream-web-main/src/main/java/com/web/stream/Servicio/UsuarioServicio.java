@@ -1,0 +1,34 @@
+package com.web.stream.Servicio;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.web.stream.Objetos.Usuario;
+import com.web.stream.Repositorios.UsuarioRepositorio;
+
+public class UsuarioServicio {
+    @Autowired
+    private UsuarioRepositorio usuarioRepositorio;
+
+    public Usuario crearUsuario(Usuario usuario){
+        return usuarioRepositorio.save(usuario);
+    }
+    public List<Usuario> obtenerUsuarios(){
+        return usuarioRepositorio.findAll();
+    }
+    public Usuario obtenerUsuarioPorId(Long id){
+        return usuarioRepositorio.findById(id).orElse(null);
+    }
+    public void deleteUsuario(Long id){
+        Usuario usuario = usuarioRepositorio.findById(id).orElse(null);
+        if(usuario != null){
+            usuarioRepositorio.delete(usuario);
+        }
+    }
+    public Optional<Usuario> fyUsuarioUsername(String username){
+        return usuarioRepositorio.findByUsername(username);
+    }
+
+}
