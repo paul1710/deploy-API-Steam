@@ -23,8 +23,6 @@ public class EnlaceServicio {
         return enlaceRepositorio.save(enlace);
     }
 
-   
-
     // Buscar enlace por ID
     public Enlace obtenerEnlacePorId(Long id) {
         return enlaceRepositorio.findById(id).orElse(null);
@@ -38,8 +36,7 @@ public class EnlaceServicio {
     // Actualizar enlace
     public Enlace actualizarEnlace(Long id, Enlace enlaceActualizado) {
 
-        Optional<Enlace> enlaceExistente =
-                enlaceRepositorio.findById(id);
+        Optional<Enlace> enlaceExistente = enlaceRepositorio.findById(id);
 
         if (enlaceExistente.isPresent()) {
 
@@ -50,7 +47,7 @@ public class EnlaceServicio {
             enlace.setTipo(enlaceActualizado.getTipo());
             enlace.setIcono(enlaceActualizado.getIcono());
             enlace.setActivo(enlaceActualizado.getActivo());
-
+            enlace.setPiePagina(enlaceActualizado.getPiePagina());
             return enlaceRepositorio.save(enlace);
 
         } else {
