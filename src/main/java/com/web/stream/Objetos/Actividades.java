@@ -29,9 +29,10 @@ public class Actividades {
     @Column(name = "material_url")
     private String materialUrl;
 
-    // 👉 Cortamos el bucle hacia el modulo
+    // Relacion actividades con modulo
     @ManyToOne
     @JoinColumn(name = "id_modulo", nullable = false)
-    @JsonIgnore
+    // 👉 REEMPLAZA EL JsonIgnore POR ESTO:
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     private Modulo modulo;
 }

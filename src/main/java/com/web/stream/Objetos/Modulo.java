@@ -29,10 +29,11 @@ public class Modulo {
     @Column(nullable = false)
     private Integer orden;
 
-    // 👉 Cortamos el bucle hacia el curso
+    // Relacion modulo con curso
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
-    @JsonIgnore
+    // 👉 REEMPLAZA EL JsonIgnore POR ESTO:
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     private Curso curso;
 
     // 👉 Dejamos libre esta lista para que devuelva sus actividades
