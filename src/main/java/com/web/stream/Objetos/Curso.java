@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Getter
@@ -39,14 +40,14 @@ public class Curso {
     @Column(length = 100)
     private String modalidad;
 
-    // Mantenemos la relación para agruparlo
+    // 👉 Mantenemos JsonIgnoreProperties solo para los fantasmas de Hibernate LAZY
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categoria_id", nullable = false)
-    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private Categoria categoria;
 
-    // Relacion cursos con modulo
+    // 👉 Quitamos la anotación que tenías aquí para que SÍ te devuelva los módulos
+    // en Swagger
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL)
-    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private List<Modulo> modulos;
 }

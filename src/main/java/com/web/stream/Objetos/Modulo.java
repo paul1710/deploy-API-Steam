@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Getter
@@ -25,18 +26,16 @@ public class Modulo {
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    // Determina la posición del módulo en el curso (1, 2, 3...)
     @Column(nullable = false)
     private Integer orden;
 
-    // Relacion modulo con curso
+    // 👉 Cortamos el bucle hacia el curso
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
-    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @JsonIgnore
     private Curso curso;
 
-    // Relacion modulo con actividades
+    // 👉 Dejamos libre esta lista para que devuelva sus actividades
     @jakarta.persistence.OneToMany(mappedBy = "modulo", cascade = jakarta.persistence.CascadeType.ALL)
-    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private java.util.List<Actividades> actividades;
 }

@@ -9,6 +9,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Getter
@@ -25,14 +26,12 @@ public class Actividades {
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    // URL 
     @Column(name = "material_url")
     private String materialUrl;
 
-    // Relacion actividades con modulo
+    // 👉 Cortamos el bucle hacia el modulo
     @ManyToOne
     @JoinColumn(name = "id_modulo", nullable = false)
-    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @JsonIgnore
     private Modulo modulo;
-    
 }
