@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.web.stream.Objetos.Enlace;
 import com.web.stream.Servicio.EnlaceServicio;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
 
 @RestController
@@ -30,23 +30,19 @@ public class EnlaceControlador {
     // Crear un nuevo enlace
     @PostMapping
     public ResponseEntity<Enlace> crearEnlace(
-            @Valid @RequestBody Enlace enlace) {
+            @Valid @org.springframework.web.bind.annotation.RequestBody Enlace enlace) {
 
-        Enlace nuevoEnlace =
-                enlaceServicio.crearEnlace(enlace);
+        Enlace nuevoEnlace = enlaceServicio.crearEnlace(enlace);
 
         return ResponseEntity.ok(nuevoEnlace);
     }
-
-    
 
     // Buscar enlace por ID
     @GetMapping("/{id}")
     public ResponseEntity<Enlace> obtenerEnlacePorId(
             @PathVariable Long id) {
 
-        Enlace enlace =
-                enlaceServicio.obtenerEnlacePorId(id);
+        Enlace enlace = enlaceServicio.obtenerEnlacePorId(id);
 
         if (enlace == null) {
             return ResponseEntity.notFound().build();
@@ -59,13 +55,11 @@ public class EnlaceControlador {
     @PutMapping("/{id}")
     public ResponseEntity<Enlace> actualizarEnlace(
             @PathVariable Long id,
-            @Valid @RequestBody Enlace enlaceActualizado) {
+            @Valid @org.springframework.web.bind.annotation.RequestBody Enlace enlaceActualizado) {
 
-        Enlace enlace =
-                enlaceServicio.actualizarEnlace(
-                        id,
-                        enlaceActualizado
-                );
+        Enlace enlace = enlaceServicio.actualizarEnlace(
+                id,
+                enlaceActualizado);
 
         if (enlace == null) {
             return ResponseEntity.notFound().build();
@@ -79,8 +73,7 @@ public class EnlaceControlador {
     public ResponseEntity<Void> eliminarEnlace(
             @PathVariable Long id) {
 
-        Enlace enlace =
-                enlaceServicio.obtenerEnlacePorId(id);
+        Enlace enlace = enlaceServicio.obtenerEnlacePorId(id);
 
         if (enlace == null) {
             return ResponseEntity.notFound().build();

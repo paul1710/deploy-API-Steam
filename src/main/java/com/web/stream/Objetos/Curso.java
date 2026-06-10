@@ -1,20 +1,12 @@
 package com.web.stream.Objetos;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Getter
@@ -46,14 +38,16 @@ public class Curso {
 
     @Size(max = 100, message = "La modalidad no debe superar los 100 caracteres")
     @Column(length = 100)
-    private String modalidad; 
+    private String modalidad;
 
-    // Mantenemos la relación para agruparlo
+    // 👉 Mantenemos JsonIgnoreProperties solo para los fantasmas de Hibernate LAZY
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categoria_id", nullable = false)
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private Categoria categoria;
 
-    //Relacion cursos con modulo
+    // 👉 Quitamos la anotación que tenías aquí para que SÍ te devuelva los módulos
+    // en Swagger
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL)
     private List<Modulo> modulos;
 }
