@@ -9,7 +9,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Getter
@@ -29,10 +28,8 @@ public class Actividades {
     @Column(name = "material_url")
     private String materialUrl;
 
-    // Relacion actividades con modulo
     @ManyToOne
     @JoinColumn(name = "id_modulo", nullable = false)
-    // 👉 REEMPLAZA EL JsonIgnore POR ESTO:
     @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     private Modulo modulo;
 }
