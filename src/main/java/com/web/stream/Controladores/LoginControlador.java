@@ -2,7 +2,6 @@ package com.web.stream.Controladores;
 
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,11 +23,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 
 public class LoginControlador {
-    @Autowired
     private final UsuarioServicio usuarioServicio;
-    @Autowired
     private final JwtUtil jwtUtil;
-    @Autowired
     private final PasswordEncoder passwordEncoder;
 
     
