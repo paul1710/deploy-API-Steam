@@ -4,18 +4,30 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.web.stream.Objetos.Usuario;
 import com.web.stream.Repositorios.UsuarioRepositorio;
 
-@Service
+import lombok.RequiredArgsConstructor;
 
+
+
+@Service
+@RequiredArgsConstructor
 public class UsuarioServicio {
     @Autowired
     private UsuarioRepositorio usuarioRepositorio;
 
-    public Usuario crearUsuario(Usuario usuario){
+    private final PasswordEncoder passwordEncoder;
+    public Usuario crearUsuario(Usuario usuario) {
+
+        // Encriptar contraseña
+        usuario.setPassword(
+                passwordEncoder.encode(usuario.getPassword())
+        );
+
         return usuarioRepositorio.save(usuario);
     }
     public List<Usuario> obtenerUsuarios(){
