@@ -3,17 +3,16 @@ package com.web.stream.Seguridad;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.web.stream.Objetos.Usuario;
 import com.web.stream.Servicio.UsuarioServicio;
 
-
-
 @Configuration
 public class DataInitializer {
+
+    // Ya no inyectamos el PasswordEncoder aquí, no hace falta
     @Bean
-    public CommandLineRunner initUsuarios(UsuarioServicio usuarioServicio, PasswordEncoder passwordEncoder) {
+    public CommandLineRunner initUsuarios(UsuarioServicio usuarioServicio) {
         return args -> {
             String username = "admin";
 
@@ -22,8 +21,10 @@ public class DataInitializer {
                 admin.setNombre("Administrador");
                 admin.setCorreo("admin@factura.com");
                 admin.setUsername("admin");
-                admin.setPassword(passwordEncoder.encode("admin123"));
-              
+
+                // 👉 SOLUCIÓN: Mandamos la clave en texto plano.
+                // El método crearUsuario() se encargará de encriptarla 1 sola vez.
+                admin.setPassword("admin123");
 
                 usuarioServicio.crearUsuario(admin);
 
