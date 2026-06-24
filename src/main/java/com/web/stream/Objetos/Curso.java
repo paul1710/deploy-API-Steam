@@ -50,4 +50,8 @@ public class Curso {
     // en Swagger
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL)
     private List<Modulo> modulos;
+
+    @ManyToOne
+    @JoinColumn(name = "empresa_id")
+    private Empresa empresa;
 }
