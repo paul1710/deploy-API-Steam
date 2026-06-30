@@ -28,8 +28,11 @@ public class Actividades {
     @Column(name = "material_url")
     private String materialUrl;
 
+    // Relación de la actividad con el módulo
     @ManyToOne
-    @JoinColumn(name = "id_modulo", nullable = false)
-    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
+    @JoinColumn(name = "id_modulo", nullable = false) // Revisa si tu columna se llama id_modulo o modulo_id
+    // 👉 LA LÍNEA MÁGICA: Deja pasar los datos del módulo pero frena el bucle de
+    // actividades
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "actividades", "hibernateLazyInitializer", "handler" })
     private Modulo modulo;
 }

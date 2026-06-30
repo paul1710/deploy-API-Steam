@@ -1,4 +1,5 @@
 package com.web.stream.Servicio;
+
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,11 @@ public class EnlaceServicio {
     // Crear enlace
     public Enlace crearEnlace(Enlace enlace) {
         return enlaceRepositorio.save(enlace);
+    }
+
+    // Listar todos los enlaces
+    public java.util.List<Enlace> obtenerTodos() {
+        return enlaceRepositorio.findAll();
     }
 
     // Buscar enlace por ID

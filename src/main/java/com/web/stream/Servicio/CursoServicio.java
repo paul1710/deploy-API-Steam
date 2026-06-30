@@ -38,6 +38,11 @@ public class CursoServicio {
         return cursoRepositorio.findByCodigo(codigo);
     }
 
+    // Cursos que pertenecen a una empresa (unidad educativa) específica
+    public List<Curso> obtenerCursosPorEmpresa(Long empresaId) {
+        return cursoRepositorio.findByEmpresaId(empresaId);
+    }
+
     public void eliminarCurso(Long id) {
         cursoRepositorio.deleteById(id);
     }
@@ -54,6 +59,7 @@ public class CursoServicio {
             curso.setInformacionActividades(cursoActualizado.getInformacionActividades());
             curso.setModalidad(cursoActualizado.getModalidad());
             curso.setCategoria(cursoActualizado.getCategoria());
+            curso.setEmpresa(cursoActualizado.getEmpresa());
 
             return cursoRepositorio.save(curso);
         } else {

@@ -68,6 +68,12 @@ public class CursoControlador {
         return ResponseEntity.ok(curso);
     }
 
+    // GET: Listar los cursos que pertenecen a una empresa (unidad educativa)
+    @GetMapping("/empresa/{empresaId}")
+    public ResponseEntity<List<Curso>> obtenerCursosPorEmpresa(@PathVariable Long empresaId) {
+        return ResponseEntity.ok(cursoServicio.obtenerCursosPorEmpresa(empresaId));
+    }
+
     // PUT: Actualizar curso
     @PutMapping("/{id}")
     public ResponseEntity<Curso> actualizarCurso(

@@ -31,8 +31,8 @@ public class Modulo {
     // Relacion modulo con curso
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
-    // 👉 REEMPLAZA EL JsonIgnore POR ESTO:
-    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
+    // 👉 REEMPLAZA EL JsonProperty POR ESTO:
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "modulos", "hibernateLazyInitializer", "handler" })
     private Curso curso;
 
     // 👉 Dejamos libre esta lista para que devuelva sus actividades

@@ -1,6 +1,5 @@
 package com.web.stream.Controladores;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -33,6 +32,17 @@ public class EnlaceControlador {
         Enlace nuevoEnlace = enlaceServicio.crearEnlace(enlace);
 
         return ResponseEntity.ok(nuevoEnlace);
+    }
+
+    // Listar todos los enlaces
+    @GetMapping
+    public ResponseEntity<java.util.List<Enlace>> obtenerTodosLosEnlaces() {
+        // OJO: Si el método en EnlaceServicio se llama diferente (ej: listarTodos(),
+        // obtenerTodos()),
+        // solo cambien el nombre aquí abajo:
+        java.util.List<Enlace> enlaces = enlaceServicio.obtenerTodos();
+
+        return ResponseEntity.ok(enlaces);
     }
 
     // Buscar enlace por ID
