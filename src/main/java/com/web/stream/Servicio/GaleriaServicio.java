@@ -22,6 +22,16 @@ public class GaleriaServicio {
         return galeriaRepositorio.findAll();
     }
 
+    public Galeria actualizarElemento(Long id, Galeria datosNuevos) {
+        return galeriaRepositorio.findById(id).map(galeria -> {
+            galeria.setTipo(datosNuevos.getTipo());
+            galeria.setUrl(datosNuevos.getUrl());
+            galeria.setTitulo(datosNuevos.getTitulo());
+            galeria.setDescripcion(datosNuevos.getDescripcion());
+            return galeriaRepositorio.save(galeria);
+        }).orElseThrow(() -> new RuntimeException("Elemento no encontrado"));
+    }
+
     public void eliminarElemento(Long id) {
         galeriaRepositorio.deleteById(id);
     }

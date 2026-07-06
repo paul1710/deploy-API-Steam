@@ -26,6 +26,11 @@ public class GaleriaControlador {
         return ResponseEntity.ok(galeriaServicio.obtenerTodos());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Galeria> actualizar(@PathVariable Long id, @RequestBody Galeria galeria) {
+        return ResponseEntity.ok(galeriaServicio.actualizarElemento(id, galeria));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         galeriaServicio.eliminarElemento(id);
