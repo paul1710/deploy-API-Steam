@@ -37,9 +37,6 @@ public class EnlaceControlador {
     // Listar todos los enlaces
     @GetMapping
     public ResponseEntity<java.util.List<Enlace>> obtenerTodosLosEnlaces() {
-        // OJO: Si el método en EnlaceServicio se llama diferente (ej: listarTodos(),
-        // obtenerTodos()),
-        // solo cambien el nombre aquí abajo:
         java.util.List<Enlace> enlaces = enlaceServicio.obtenerTodos();
 
         return ResponseEntity.ok(enlaces);

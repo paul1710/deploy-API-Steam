@@ -37,7 +37,6 @@ public class Categoria {
     @Column(length = 255)
     private String imagenUrl;
 
-    // 👉 Usamos JsonIgnore para cortar el bucle hacia arriba
     @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
     @JsonIgnore 
     private List<Curso> cursos;

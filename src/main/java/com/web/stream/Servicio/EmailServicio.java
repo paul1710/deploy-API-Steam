@@ -17,7 +17,6 @@ public class EmailServicio {
     public void enviarCorreoContacto(ContactoDTO contacto) {
         SimpleMailMessage message = new SimpleMailMessage();
         
-        // AQUÍ pones el correo del administrador (ej. el de outlook o el institucional de la U)
         message.setTo("jandriel.arias@est.ucacue.edu.ec"); 
         
         message.setSubject("Contacto Web: " + contacto.getAsunto());
@@ -30,7 +29,6 @@ public class EmailServicio {
         
         message.setText(cuerpo);
         
-        // Al dar clic en "Responder" desde el correo, irá directo al correo del cliente
         message.setReplyTo(contacto.getCorreo()); 
 
         mailSender.send(message);

@@ -27,7 +27,6 @@ public class JwtFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        // 1. Dejar pasar el "saludo" de Angular (CORS Preflight)
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             response.setHeader("Access-Control-Allow-Origin", "http://localhost:4200");
             response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
@@ -37,14 +36,12 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
-        // 2. 👉 LA SOLUCIÓN: Si es la ruta de Login, NO revisamos tokens. Pasa directo.
         String path = request.getRequestURI();
         if (path.contains("/api/login")) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // 3. Para cualquier otra ruta, revisamos el Token
         String header = request.getHeader("Authorization");
 
         if (header != null && header.startsWith("Bearer ")) {

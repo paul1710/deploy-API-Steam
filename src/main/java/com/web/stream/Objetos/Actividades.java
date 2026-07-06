@@ -30,9 +30,7 @@ public class Actividades {
 
     // Relación de la actividad con el módulo
     @ManyToOne
-    @JoinColumn(name = "id_modulo", nullable = false) // Revisa si tu columna se llama id_modulo o modulo_id
-    // 👉 LA LÍNEA MÁGICA: Deja pasar los datos del módulo pero frena el bucle de
-    // actividades
+    @JoinColumn(name = "id_modulo", nullable = false) 
     @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "actividades", "hibernateLazyInitializer", "handler" })
     private Modulo modulo;
 }

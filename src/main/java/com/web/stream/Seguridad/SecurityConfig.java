@@ -28,32 +28,28 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http
-                .cors(Customizer.withDefaults()) // 👉 Conecta automáticamente con el Bean de abajo
+                .cors(Customizer.withDefaults()) 
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
 
                         .requestMatchers(
-                                "/api/login", // 👉 SOLUCIÓN 1: Match exacto sin barras
-                                "/api/login/**", // Mantenemos este por si acaso
+                                "/api/login", 
+                                "/api/login/**",
+                                "/api/galeria",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**")
                         .permitAll()
 
-                        // TODOS LOS GET SON PÚBLICOS
                         .requestMatchers(HttpMethod.GET, "/**").permitAll()
 
-                        // Permitir el saludo previo (Preflight) de Angular
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                        // El resto requiere token
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
 
-    // 👉 SOLUCIÓN 2: Metemos la configuración CORS directo al guardaespaldas
-    // principal
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();

@@ -45,7 +45,6 @@ public class CategoriaServicio {
             categoria.setNombre(categoriaActualizada.getNombre());
             categoria.setDescripcion(categoriaActualizada.getDescripcion());
             
-            // NUEVO: Actualizamos la URL de la imagen
             categoria.setImagenUrl(categoriaActualizada.getImagenUrl());
             
             return categoriaRepositorio.save(categoria);

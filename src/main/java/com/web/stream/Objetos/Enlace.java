@@ -42,8 +42,7 @@ public class Enlace {
 
     // Relación con PiePagina
     @ManyToOne
-    @JoinColumn(name = "pie_pagina_id", nullable = false) // (Revisa que el nombre de la columna sea el correcto)
-    // 👉 LA LÍNEA MÁGICA PARA EVITAR EL BUCLE:
+    @JoinColumn(name = "pie_pagina_id", nullable = false)
     @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "enlaces", "hibernateLazyInitializer", "handler" })
     private PieDePagina piePagina;
 

@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class CursoServicio {
 
     @Autowired
-    private CursoRepositorio cursoRepositorio; // Inyección privada por seguridad
+    private CursoRepositorio cursoRepositorio; 
 
     public Curso crearCurso(Curso curso) {
         return cursoRepositorio.save(curso);

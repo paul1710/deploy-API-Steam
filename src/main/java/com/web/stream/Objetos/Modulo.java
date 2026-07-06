@@ -31,11 +31,9 @@ public class Modulo {
     // Relacion modulo con curso
     @ManyToOne
     @JoinColumn(name = "id_curso", nullable = false)
-    // 👉 REEMPLAZA EL JsonProperty POR ESTO:
     @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "modulos", "hibernateLazyInitializer", "handler" })
     private Curso curso;
 
-    // 👉 Dejamos libre esta lista para que devuelva sus actividades
     @jakarta.persistence.OneToMany(mappedBy = "modulo", cascade = jakarta.persistence.CascadeType.ALL)
     private java.util.List<Actividades> actividades;
 }

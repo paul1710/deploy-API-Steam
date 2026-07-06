@@ -40,14 +40,11 @@ public class Curso {
     @Column(length = 100)
     private String modalidad;
 
-    // 👉 Mantenemos JsonIgnoreProperties solo para los fantasmas de Hibernate LAZY
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categoria_id", nullable = false)
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private Categoria categoria;
 
-    // 👉 Quitamos la anotación que tenías aquí para que SÍ te devuelva los módulos
-    // en Swagger
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL)
     private List<Modulo> modulos;
 
