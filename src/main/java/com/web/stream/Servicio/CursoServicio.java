@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class CursoServicio {
 
     @Autowired
-    private CursoRepositorio cursoRepositorio;
+    private CursoRepositorio cursoRepositorio; 
 
     public Curso crearCurso(Curso curso) {
         return cursoRepositorio.save(curso);
@@ -38,6 +38,11 @@ public class CursoServicio {
         return cursoRepositorio.findByCodigo(codigo);
     }
 
+    // Cursos que pertenecen a una empresa (unidad educativa) específica
+    public List<Curso> obtenerCursosPorEmpresa(Long empresaId) {
+        return cursoRepositorio.findByEmpresaId(empresaId);
+    }
+
     public void eliminarCurso(Long id) {
         cursoRepositorio.deleteById(id);
     }
@@ -46,13 +51,16 @@ public class CursoServicio {
         Optional<Curso> cursoExistente = cursoRepositorio.findById(id);
         if (cursoExistente.isPresent()) {
             Curso curso = cursoExistente.get();
+
+            // Actualizamos solo los atributos de la versión "vitrina"
             curso.setTitulo(cursoActualizado.getTitulo());
-            curso.setDuracionHoras(cursoActualizado.getDuracionHoras());
             curso.setCodigo(cursoActualizado.getCodigo());
+            curso.setDescripcion(cursoActualizado.getDescripcion());
+            curso.setInformacionActividades(cursoActualizado.getInformacionActividades());
+            curso.setModalidad(cursoActualizado.getModalidad());
             curso.setCategoria(cursoActualizado.getCategoria());
-            curso.setCreditos(cursoActualizado.getCreditos());
-            curso.setNivel(cursoActualizado.getNivel());
-            curso.setRequisitos(cursoActualizado.getRequisitos());
+            curso.setEmpresa(cursoActualizado.getEmpresa());
+
             return cursoRepositorio.save(curso);
         } else {
             return null;

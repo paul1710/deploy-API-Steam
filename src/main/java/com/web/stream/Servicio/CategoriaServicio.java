@@ -44,6 +44,9 @@ public class CategoriaServicio {
             Categoria categoria = categoriaExistente.get();
             categoria.setNombre(categoriaActualizada.getNombre());
             categoria.setDescripcion(categoriaActualizada.getDescripcion());
+            
+            categoria.setImagenUrl(categoriaActualizada.getImagenUrl());
+            
             return categoriaRepositorio.save(categoria);
         } else {
             return null;

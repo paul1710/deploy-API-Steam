@@ -1,6 +1,5 @@
 package com.web.stream.Servicio;
 
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,10 +22,9 @@ public class EnlaceServicio {
         return enlaceRepositorio.save(enlace);
     }
 
-    // Obtener enlaces ordenados
-    public List<Enlace> obtenerEnlaces(Long piePaginaId) {
-        return enlaceRepositorio
-                .findByPiePaginaIdOrderByOrdenAsc(piePaginaId);
+    // Listar todos los enlaces
+    public java.util.List<Enlace> obtenerTodos() {
+        return enlaceRepositorio.findAll();
     }
 
     // Buscar enlace por ID
@@ -42,8 +40,7 @@ public class EnlaceServicio {
     // Actualizar enlace
     public Enlace actualizarEnlace(Long id, Enlace enlaceActualizado) {
 
-        Optional<Enlace> enlaceExistente =
-                enlaceRepositorio.findById(id);
+        Optional<Enlace> enlaceExistente = enlaceRepositorio.findById(id);
 
         if (enlaceExistente.isPresent()) {
 
@@ -54,7 +51,7 @@ public class EnlaceServicio {
             enlace.setTipo(enlaceActualizado.getTipo());
             enlace.setIcono(enlaceActualizado.getIcono());
             enlace.setActivo(enlaceActualizado.getActivo());
-
+            enlace.setPiePagina(enlaceActualizado.getPiePagina());
             return enlaceRepositorio.save(enlace);
 
         } else {

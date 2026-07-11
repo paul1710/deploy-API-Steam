@@ -1,7 +1,5 @@
 package com.web.stream.Controladores;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -16,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.web.stream.Objetos.Enlace;
 import com.web.stream.Servicio.EnlaceServicio;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
 
 @RestController
@@ -30,22 +27,19 @@ public class EnlaceControlador {
     // Crear un nuevo enlace
     @PostMapping
     public ResponseEntity<Enlace> crearEnlace(
-            @Valid @RequestBody Enlace enlace) {
+            @Valid @org.springframework.web.bind.annotation.RequestBody Enlace enlace) {
 
-        Enlace nuevoEnlace =
-                enlaceServicio.crearEnlace(enlace);
+        Enlace nuevoEnlace = enlaceServicio.crearEnlace(enlace);
 
         return ResponseEntity.ok(nuevoEnlace);
     }
 
-    // Listar enlaces por pie de página
-    @GetMapping("/piepagina/{piePaginaId}")
-    public ResponseEntity<List<Enlace>> obtenerEnlaces(
-            @PathVariable Long piePaginaId) {
+    // Listar todos los enlaces
+    @GetMapping
+    public ResponseEntity<java.util.List<Enlace>> obtenerTodosLosEnlaces() {
+        java.util.List<Enlace> enlaces = enlaceServicio.obtenerTodos();
 
-        return ResponseEntity.ok(
-                enlaceServicio.obtenerEnlaces(piePaginaId)
-        );
+        return ResponseEntity.ok(enlaces);
     }
 
     // Buscar enlace por ID
@@ -53,8 +47,7 @@ public class EnlaceControlador {
     public ResponseEntity<Enlace> obtenerEnlacePorId(
             @PathVariable Long id) {
 
-        Enlace enlace =
-                enlaceServicio.obtenerEnlacePorId(id);
+        Enlace enlace = enlaceServicio.obtenerEnlacePorId(id);
 
         if (enlace == null) {
             return ResponseEntity.notFound().build();
@@ -67,13 +60,11 @@ public class EnlaceControlador {
     @PutMapping("/{id}")
     public ResponseEntity<Enlace> actualizarEnlace(
             @PathVariable Long id,
-            @Valid @RequestBody Enlace enlaceActualizado) {
+            @Valid @org.springframework.web.bind.annotation.RequestBody Enlace enlaceActualizado) {
 
-        Enlace enlace =
-                enlaceServicio.actualizarEnlace(
-                        id,
-                        enlaceActualizado
-                );
+        Enlace enlace = enlaceServicio.actualizarEnlace(
+                id,
+                enlaceActualizado);
 
         if (enlace == null) {
             return ResponseEntity.notFound().build();
@@ -87,8 +78,7 @@ public class EnlaceControlador {
     public ResponseEntity<Void> eliminarEnlace(
             @PathVariable Long id) {
 
-        Enlace enlace =
-                enlaceServicio.obtenerEnlacePorId(id);
+        Enlace enlace = enlaceServicio.obtenerEnlacePorId(id);
 
         if (enlace == null) {
             return ResponseEntity.notFound().build();

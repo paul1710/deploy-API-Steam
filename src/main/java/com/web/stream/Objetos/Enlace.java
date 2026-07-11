@@ -10,14 +10,13 @@ import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
-
 @Entity
 @Getter
 @Setter
 
 public class Enlace {
 
-     @Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -44,6 +43,7 @@ public class Enlace {
     // Relación con PiePagina
     @ManyToOne
     @JoinColumn(name = "pie_pagina_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "enlaces", "hibernateLazyInitializer", "handler" })
     private PieDePagina piePagina;
-    
+
 }

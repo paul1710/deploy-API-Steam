@@ -1,6 +1,8 @@
 package com.web.stream.Objetos;
 
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +13,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class Modulo{
+public class Modulo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,8 +25,15 @@ public class Modulo{
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    // Determina la posición del módulo en el curso (1, 2, 3...)
     @Column(nullable = false)
     private Integer orden;
 
+    // Relacion modulo con curso
+    @ManyToOne
+    @JoinColumn(name = "id_curso", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({ "modulos", "hibernateLazyInitializer", "handler" })
+    private Curso curso;
+
+    @jakarta.persistence.OneToMany(mappedBy = "modulo", cascade = jakarta.persistence.CascadeType.ALL)
+    private java.util.List<Actividades> actividades;
 }

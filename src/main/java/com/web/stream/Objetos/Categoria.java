@@ -11,6 +11,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.List;
 
@@ -32,7 +33,11 @@ public class Categoria {
     @Column(length = 500)
     private String descripcion;
 
-    // Relación: Una Categoría tiene muchos Cursos
+    @Size(max = 255, message = "La URL de la imagen no debe superar los 255 caracteres")
+    @Column(length = 255)
+    private String imagenUrl;
+
     @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
+    @JsonIgnore 
     private List<Curso> cursos;
 }

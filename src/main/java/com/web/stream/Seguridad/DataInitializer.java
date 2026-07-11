@@ -3,17 +3,15 @@ package com.web.stream.Seguridad;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.web.stream.Objetos.Usuario;
 import com.web.stream.Servicio.UsuarioServicio;
 
-
-
 @Configuration
 public class DataInitializer {
+
     @Bean
-    public CommandLineRunner initUsuarios(UsuarioServicio usuarioServicio, PasswordEncoder passwordEncoder) {
+    public CommandLineRunner initUsuarios(UsuarioServicio usuarioServicio) {
         return args -> {
             String username = "admin";
 
@@ -22,8 +20,8 @@ public class DataInitializer {
                 admin.setNombre("Administrador");
                 admin.setCorreo("admin@factura.com");
                 admin.setUsername("admin");
-                admin.setPassword(passwordEncoder.encode("admin123"));
-              
+
+                admin.setPassword("admin123");
 
                 usuarioServicio.crearUsuario(admin);
 
