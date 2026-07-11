@@ -35,13 +35,14 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/login", 
                                 "/api/login/**",
-                                "/api/galeria",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**")
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/**").permitAll()
+                        // 1. Aseguramos que CUALQUIER petición GET a la API sea pública
+                        .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
 
+                        // 2. Permitimos de forma nativa todos los OPTIONS (El preflight de Angular)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         .anyRequest().authenticated())
@@ -50,23 +51,23 @@ public class SecurityConfig {
         return http.build();
     }
 
-   @Bean
-public CorsConfigurationSource corsConfigurationSource() {
-    CorsConfiguration configuration = new CorsConfiguration();
-    configuration.setAllowCredentials(true);
-    
-    // AQUÍ AÑADES TU DOMINIO DE VERCEL (Sin la barra diagonal '/' al final)
-    configuration.setAllowedOrigins(List.of(
-        "http://localhost:4200",
-        "https://deploy-pagina-stream.vercel.app" // O el subdominio exacto que uses de Vercel
-    ));
-    
-    configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-    // Añadimos el encabezado Access-Control-Allow-Origin por si acaso
-    configuration.setAllowedHeaders(List.of("Origin", "Content-Type", "Accept", "Authorization", "Access-Control-Allow-Origin"));
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowCredentials(true);
+        
+        // 3. Agregamos TODOS los posibles dominios de tu Vercel (Sin '/' al final)
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "https://deploy-pagina-stream.vercel.app",
+            "https://deploy-pagina-stream-git-main-paul1710s-projects.vercel.app" // URL de tu captura
+        ));
+        
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With", "Access-Control-Allow-Origin"));
 
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    source.registerCorsConfiguration("/**", configuration);
-    return source;
-}
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
 }
